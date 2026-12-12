@@ -1,0 +1,6 @@
+{
+  "name": "ORBITAL RESQ",
+  "description": "Satellite disaster-intelligence command centre for historical flood change detection, Earth Engine telemetry, Google Earth integration, and Gemini-grounded situational reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Chakra Petch", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-orbital-bg: #050911;
+  --color-orbital-panel: #0B1322;
+  --color-orbital-surface: #101B30;
+  --color-orbital-surface-elevated: #162440;
+  --color-orbital-border: #1D2F4A;
+  --color-orbital-accent: #06E4FF;
+  --color-orbital-fire: #FF5C35;
+  --color-orbital-wind: #2CE59B;
+  --color-orbital-caution: #FFB84D;
+  --color-orbital-text: #EDF4FC;
+  --color-orbital-muted: #93A7C2;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #050911;
+    color: #EDF4FC;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle obsidian aerospace surface framing */
+.orbital-panel-bg {
+  background: linear-gradient(180deg, #0B1322 0%, #070D19 100%);
+}
+
+.orbital-telemetry-card {
+  background: linear-gradient(180deg, rgba(22, 36, 64, 0.72) 0%, rgba(11, 19, 34, 0.92) 100%);
+  border: 1px solid #1D2F4A;
+}
+
+/* Subtle custom scrollbars for command-centre panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050911;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1D2F4A;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #36527B;
+}
+
+@media print {
+  body,
+  #root {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-report-sheet {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+}

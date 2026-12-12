@@ -1,0 +1,6 @@
+{
+  "name": "ORBITAL RESQ",
+  "description": "Real-time multi-hazard satellite intelligence command centre for live wildfire, wind, seismic, volcanic, flood radar, landform mapping, and 6-month vs 1-year disaster comparison.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
