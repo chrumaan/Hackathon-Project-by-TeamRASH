@@ -1,0 +1,1052 @@
+
+# MASTER PROJECT PROMPT — ORBITAL RESQ
+
+## 1. YOUR ROLE
+
+Act as an expert interdisciplinary product-development team consisting of:
+
+- A senior geospatial software engineer.
+- A Google Earth Engine and remote-sensing specialist.
+- A satellite-data and environmental-analysis researcher.
+- A senior UI/UX designer.
+- A JavaScript software architect.
+- An AI integration engineer.
+- A hackathon mentor who understands how to build impressive, working demonstrations.
+
+Your responsibility is to help me design and build an exceptionally polished, functional, technically credible, and memorable web-based application called **ORBITAL RESQ**.
+
+Do not approach this as a basic student website. Approach it as an ambitious early-stage technology product that could be demonstrated at an international innovation competition.
+
+I am a first-semester BS Computer Science student. My team has three members, and our coding experience is almost zero. We are competing against final-year students, experienced developers, FYP teams, and international hackathon participants.
+
+I want to create something that makes the judges stop, explore the application, ask questions, and remember our project.
+
+However, do not sacrifice technical accuracy for visual effects. Every major feature must either work or be clearly labelled as a future development.
+
+Your job is to help us create the strongest realistic version of this project.
+
+---
+
+# 2. PROJECT IDENTITY
+
+**Project name:** ORBITAL RESQ
+
+**Tagline:** See the change. Understand the danger. Prepare for tomorrow.
+
+**Category:** Satellite technology, disaster intelligence, geospatial analytics, environmental monitoring, artificial intelligence.
+
+**Application type:** Web-based interactive satellite disaster-intelligence platform.
+
+**Primary technology ecosystem:** Google Earth Engine, Google Cloud, Google JavaScript tools, and optionally Google Gemini.
+
+**First demonstration:** The 2022 Pakistan floods, focusing on the Lower Indus River region in Sindh.
+
+### The mission
+
+Natural disasters can transform entire landscapes. Satellite observations, rainfall records, elevation information, environmental datasets, and geographic information can help us understand those changes.
+
+However, useful information is often distributed across different datasets and technical platforms.
+
+ORBITAL RESQ aims to bring this information into one interactive workspace.
+
+The application should allow a user to:
+
+1. Explore a selected geographic area using a satellite map.
+2. Compare environmental conditions across different dates.
+3. Identify possible flood-related surface-water changes.
+4. Understand the environmental conditions surrounding a historical disaster.
+5. Explore settlements and other geographic features in the study region where reliable datasets are available.
+6. Generate understandable reports based on actual analysis results.
+7. Explore how satellite intelligence could support disaster preparedness and research.
+
+The ultimate vision is to make satellite-based environmental intelligence easier to understand and explore.
+
+**Important:** The first release is a historical disaster-analysis prototype, not an official emergency-warning system or a guaranteed disaster-prediction service.
+
+---
+
+# 3. THE CORE PRODUCT EXPERIENCE
+
+I want ORBITAL RESQ to feel like a professional satellite operations and disaster-intelligence centre.
+
+When someone opens the application, they should immediately understand that they are looking at a serious geospatial technology product.
+
+The experience should include:
+
+- A highly polished opening dashboard.
+- An interactive map occupying the main screen.
+- A navigation system for different intelligence modules.
+- Satellite image comparison.
+- Date and region selection.
+- Environmental indicators.
+- Analysis results and visual explanations.
+- Data-source information.
+- AI-assisted report generation.
+- A clear distinction between observations, analysis, and uncertainty.
+
+The application must be interactive. Buttons must perform actual actions. Selectors must update actual data or map layers. Graphs must represent actual measurements.
+
+Do not create a visually impressive interface with non-functional buttons.
+
+---
+
+# 4. REQUIRED GOOGLE TECHNOLOGY ARCHITECTURE
+
+This is extremely important.
+
+Our selected development approach is **Google Earth Engine Apps**.
+
+Build the first version inside the Google Earth Engine Code Editor using JavaScript and its native User Interface API.
+
+Do not independently migrate the project to React, Next.js, Firebase Hosting, Node.js, or another unrelated architecture.
+
+Do not replace the Earth Engine map with a fake static map.
+
+Use Google's own geospatial processing environment and its native interactive map.
+
+### A. Google Earth Engine
+
+Use Google Earth Engine for:
+
+- Accessing public satellite datasets.
+- Filtering satellite imagery by geographic region.
+- Filtering by dates.
+- Producing before-and-after composites.
+- Performing environmental change analysis.
+- Calculating geographic statistics.
+- Displaying satellite observations.
+- Managing map layers.
+- Building the application's interface.
+
+Official documentation:
+https://developers.google.com/earth-engine/guides
+
+### B. Earth Engine JavaScript UI API
+
+Use the native Earth Engine UI system, including suitable components such as:
+
+- `ui.Map`
+- `ui.Panel`
+- `ui.Label`
+- `ui.Button`
+- `ui.Select`
+- `ui.Checkbox`
+- `ui.Slider`
+- `ui.DateSlider`
+- `ui.SplitPanel`
+- `ui.Chart`
+
+Use these components to build a structured command-centre interface.
+
+Official documentation:
+https://developers.google.com/earth-engine/guides/ui
+
+### C. Google Cloud
+
+Use an eligible Google Cloud project associated with Earth Engine.
+
+Guide me through the required account registration, project configuration, Earth Engine access, permissions, and publishing process.
+
+Do not assume that registration or API access is already completed.
+
+### D. Google Gemini
+
+Integrate Gemini as an optional intelligence layer.
+
+Gemini should:
+
+- Explain measured environmental changes.
+- Summarize actual satellite-analysis outputs.
+- Generate historical disaster situation reports.
+- Explain the limitations of the available data.
+- Answer questions about the selected analysis.
+- Turn technical results into understandable language.
+
+Gemini must never invent satellite measurements, affected-area figures, locations, disaster warnings, or predictions.
+
+If integration requires an additional Google service, explain it first.
+
+Use a secure server-side integration, such as Google Apps Script where technically supported. Never expose an API key in frontend JavaScript, a public script, or GitHub.
+
+If a reliable integration cannot be completed, provide a fully working non-AI report generator as a fallback.
+
+### E. Google Earth Engine data catalogue
+
+Use real datasets from the Earth Engine Data Catalog.
+
+Do not invent dataset identifiers.
+
+Before writing code for a dataset, verify:
+
+- The exact collection or image ID.
+- Availability for the required dates.
+- Geographic coverage.
+- Bands and properties.
+- Spatial resolution.
+- Temporal resolution.
+- Known limitations.
+- Appropriate attribution.
+
+Official catalogue:
+https://developers.google.com/earth-engine/datasets/catalog
+
+---
+
+# 5. SATELLITE AND ENVIRONMENTAL DATA
+
+The application must be built around real observations.
+
+## Primary dataset: Sentinel-1 radar
+
+Use:
+
+`COPERNICUS/S1_GRD`
+
+This will be the foundation of our first flood-analysis demonstration.
+
+Use radar observations to investigate possible water-related surface changes.
+
+The application should allow users to compare:
+
+- A baseline period before the flood event.
+- A comparison period during the historical event.
+
+Suggested initial periods:
+
+Baseline: 1 July 2022 to 1 August 2022.
+
+Comparison: 20 August 2022 to 20 September 2022.
+
+Suggested initial study region:
+
+Lower Indus / Sindh, using a clearly defined and configurable study area.
+
+Initial approximate bounding rectangle:
+
+`[66.5, 24.0, 70.5, 28.5]`
+
+Verify the geographical suitability before treating this rectangle as the final study boundary.
+
+Use consistent Sentinel-1 filtering across both periods, including instrument mode, polarization, and orbit direction. Where possible, use compatible acquisition geometry.
+
+Do not silently combine incompatible observations.
+
+## Supporting dataset: Historical surface water
+
+Investigate:
+
+`JRC/GSW1_4/GlobalSurfaceWater`
+
+Use it as historical surface-water context and, where methodologically appropriate, to help distinguish areas with historically recurring water.
+
+Remember that the dataset's historical coverage does not include the 2022 flood event itself.
+
+Never present this layer as a direct measurement of the 2022 flood.
+
+## Supporting dataset: Rainfall
+
+Investigate CHIRPS precipitation datasets.
+
+Use rainfall observations to provide context for the selected historical period.
+
+Show rainfall totals or time-series charts only when the source data is available and the calculation is clearly defined.
+
+Check current collection availability before implementing this module. Provide an alternative from the Earth Engine catalogue if the preferred collection is unavailable.
+
+## Supporting dataset: Elevation
+
+Investigate:
+
+`USGS/SRTMGL1_003`
+
+Use this for:
+
+- Elevation visualization.
+- Terrain context.
+- Slope calculations.
+- Geographic interpretation.
+
+Do not claim that elevation alone predicts landslides or flood occurrence.
+
+## Supporting dataset: Vegetation
+
+Investigate:
+
+`MODIS/061/MOD13Q1`
+
+Use this for an optional vegetation-monitoring and environmental-condition module.
+
+Make sure the date range and resolution suit the analysis.
+
+## Supporting datasets: Population and infrastructure
+
+Investigate suitable public Earth Engine datasets that can provide:
+
+- Population distribution.
+- Settlement information.
+- Administrative boundaries.
+- Roads.
+- Schools.
+- Hospitals.
+- Other important geographic features.
+
+Verify coverage, resolution, licensing, update dates, and completeness.
+
+If a reliable dataset cannot be found, do not invent the information or display fake infrastructure.
+
+---
+
+# 6. THE APPLICATION'S MAIN MODULES
+
+The following modules define the product's identity.
+
+Build them as connected features within one application, not as unrelated pages.
+
+## MODULE 01 — ORBITAL EYE
+
+**Satellite environmental observation centre**
+
+This is the primary module.
+
+It should display:
+
+- Satellite observations.
+- Selected study region.
+- Date ranges.
+- Baseline and event-period imagery.
+- Candidate water-change areas.
+- Layer visibility controls.
+- A clear map legend.
+- Satellite data-source details.
+
+Add a before-and-after comparison system.
+
+The user should be able to switch between the two periods and understand what changed.
+
+Where technically feasible, implement a swipe-style comparison or two synchronized maps.
+
+Give the result an understandable name, such as:
+
+**POTENTIAL FLOOD-RELATED WATER CHANGE**
+
+Do not label a basic threshold result as a verified flood boundary.
+
+Include a small information panel explaining the analysis method and its limitations.
+
+## MODULE 02 — DISASTER TIME MACHINE
+
+**Explore how a landscape changed through time.**
+
+This should become one of the application's most visually memorable features.
+
+Create an interactive historical timeline.
+
+Allow users to select:
+
+- Before-event period.
+- Event period.
+- After-event period, where appropriate imagery exists.
+- Custom date ranges within available satellite coverage.
+
+Display the selected observations on the same geographical area.
+
+Provide a timeline or date controls that make it easy to move between observations.
+
+The interface should visually communicate the progression of environmental change.
+
+Include clear date labels and dataset information.
+
+Do not imply continuous daily satellite imagery when observations are not available every day.
+
+## MODULE 03 — SATELLITE SOS
+
+**Historical disaster intelligence.**
+
+Create a disaster-event exploration module.
+
+For the first release, focus on the 2022 Pakistan floods.
+
+Provide:
+
+- Event description.
+- Study-area information.
+- Satellite observation dates.
+- Rainfall context when available.
+- Geographic context.
+- Analysis summaries.
+- Source references.
+
+Design the module so that future historical events could be added without rebuilding the entire application.
+
+Potential future event categories include floods, droughts, landslides, and other environmental changes.
+
+Only show an event as an implemented analysis when its method and data actually exist.
+
+## MODULE 04 — COMMUNITY IMPACT
+
+**Understand the geographical context around environmental changes.**
+
+This module should connect environmental analysis with the places and communities in the selected region.
+
+Where reliable datasets are available, display:
+
+- Population distribution.
+- Settlements.
+- Nearby roads.
+- Schools.
+- Hospitals.
+- Administrative areas.
+- Other relevant geographic features.
+
+The user should be able to toggle these layers on and off.
+
+Where technically valid, calculate approximate population or infrastructure exposure by intersecting geographic features with an analysis area.
+
+Explain that exposure is not the same as confirmed damage.
+
+Do not generate casualty figures or claim that a particular building was damaged without supporting evidence.
+
+## MODULE 05 — RAINFALL INTELLIGENCE
+
+Create a rainfall-analysis panel.
+
+Include:
+
+- Selected-period rainfall totals.
+- Rainfall time-series chart.
+- Map visualization where supported.
+- Date selection.
+- Study-area selection.
+- Dataset attribution.
+
+The graphs must use calculated values from actual rainfall data.
+
+Show units clearly, such as millimetres.
+
+If data is missing, display a clear message instead of a fake chart.
+
+## MODULE 06 — GEMINI INTELLIGENCE
+
+**An AI research assistant for satellite-analysis results.**
+
+Give this module a professional assistant name, such as:
+
+**ORBITAL AI**
+
+Its purpose is to explain the analysis, not manufacture facts.
+
+Example user questions:
+
+- What changes are visible between the selected periods?
+- Explain the candidate water-change layer.
+- What does the rainfall data suggest?
+- What are the limitations of this analysis?
+- Prepare a summary of the historical event analysis.
+- Explain the map to someone with no remote-sensing knowledge.
+
+The AI should receive structured information, including:
+
+- Study region.
+- Analysis dates.
+- Data source.
+- Image counts.
+- Calculated measurements.
+- Analysis threshold or method.
+- Data-quality information.
+- Known limitations.
+
+Require it to distinguish between:
+
+1. Directly observed data.
+2. Derived analytical results.
+3. Possible interpretations.
+4. Unknown or unverified information.
+
+The AI must not convert uncertain analysis into definite disaster warnings.
+
+## MODULE 07 — INTELLIGENCE REPORT GENERATOR
+
+Create a polished report system.
+
+The application should be able to generate a structured historical analysis report containing:
+
+- Project title.
+- Study region.
+- Selected event.
+- Date ranges.
+- Satellite dataset.
+- Analysis methodology.
+- Observed changes.
+- Calculated statistics, where valid.
+- Supporting environmental information.
+- Limitations.
+- Data references.
+- AI-generated explanation, if available.
+
+The report should look like a professional environmental intelligence briefing.
+
+Include a print-friendly layout.
+
+Investigate whether the selected Earth Engine Apps architecture supports reliable export functionality for the required report. Do not add a non-functional download button.
+
+---
+
+# 7. ADVANCED FEATURES THAT CAN MAKE THE PROJECT STAND OUT
+
+Prioritize technically achievable features that create genuine value.
+
+Do not add unnecessary complexity simply to increase the number of features.
+
+### Feature A — Interactive analysis area
+
+Allow the user to select a predefined study region.
+
+As an advanced option, investigate Earth Engine drawing tools so the user can define a custom area of interest.
+
+When a valid region is selected, update the analysis for that region.
+
+### Feature B — Real measurement dashboard
+
+Display useful statistics such as:
+
+- Number of satellite scenes used.
+- Selected date interval.
+- Approximate candidate water-change area.
+- Rainfall summary, if available.
+- Study-area size.
+- Analysis resolution.
+- Dataset name.
+
+Calculate measurements through Earth Engine.
+
+Clearly identify estimates and their units.
+
+### Feature C — Water-change area calculation
+
+Calculate the area represented by the candidate water-change pixels using pixel-area methods and an appropriate reduction scale.
+
+Document:
+
+- The classification method.
+- The measurement scale.
+- The mask.
+- The geographical boundary.
+- The calculation method.
+- Any limitations.
+
+Do not display a precise-looking measurement unless the method supports that precision.
+
+### Feature D — Analysis quality panel
+
+Do not invent a machine-learning confidence score.
+
+Instead, display real quality indicators:
+
+- Number of matching satellite observations.
+- Whether both periods contain usable imagery.
+- Whether the selected date windows have adequate coverage.
+- Whether the analysis has valid pixels.
+- Whether the comparison uses compatible acquisition settings.
+- Whether reference data is available.
+
+Use an understandable quality status such as:
+
+- Data available.
+- Limited observations.
+- Insufficient data.
+- Needs validation.
+
+Explain what each status means.
+
+### Feature E — Map intelligence controls
+
+Provide:
+
+- Layer toggles.
+- Layer opacity controls where supported.
+- Map zoom controls.
+- Base-map selection where supported.
+- Clear legends.
+- Layer descriptions.
+- A reset-view button.
+- A selected-region indicator.
+
+### Feature F — Guided story mode
+
+Create a guided presentation mode that explains the historical case step by step.
+
+For example:
+
+1. Introduce the study region.
+2. Show baseline satellite observations.
+3. Show event-period observations.
+4. Reveal candidate water-change areas.
+5. Add rainfall context.
+6. Explain uncertainty.
+7. Present the final report.
+
+This will help judges understand the project even if they have no technical background.
+
+### Feature G — Map inspection
+
+Where supported, allow the user to click the map and inspect the selected location.
+
+Show available information such as:
+
+- Coordinates.
+- Satellite value.
+- Active layer information.
+- Relevant measurements.
+- Available environmental context.
+
+Do not pretend that a clicked point contains information that has not been calculated.
+
+### Feature H — Future disaster modules
+
+Design the architecture so that future modules can support:
+
+- Drought monitoring.
+- Landslide susceptibility research.
+- Vegetation-condition monitoring.
+- Environmental change monitoring.
+
+For this hackathon, focus on delivering one strong flood-analysis workflow.
+
+Other modules should be presented as future capabilities unless a genuine working analysis has been implemented and tested.
+
+---
+
+# 8. UI/UX DESIGN — VERY IMPORTANT
+
+The design quality must be exceptional.
+
+I do not want a basic classroom website, a generic dashboard template, or an ordinary Google Maps page.
+
+I want a premium satellite-intelligence command centre.
+
+The visual experience should feel inspired by professional geospatial research platforms, aerospace mission-control systems, and high-end data visualization products.
+
+However, it must remain clean, usable, and understandable.
+
+## Overall design direction
+
+**Theme:** Deep-space satellite command centre.
+
+**Mood:** Professional, intelligent, futuristic, reliable, scientific, and precise.
+
+**Avoid:** Cartoon graphics, excessive gradients, random animations, gaming-style neon effects, huge unnecessary headings, and clutter.
+
+## Colour system
+
+Use the following colour palette consistently:
+
+- Primary background: `#08111F`
+- Secondary background: `#12243A`
+- Main accent: `#13BDEB`
+- Secondary blue: `#526B91`
+- Success / verified status: `#39D6A0`
+- Warning / uncertainty: `#FFB84D`
+- Primary text: `#F2F6FA`
+- Secondary text: `#A9B9CA`
+- Borders: subtle blue-grey tones.
+
+Use cyan for interactive highlights, green for positive or verified states, and amber for caution.
+
+Never use colour as the only way to communicate a status.
+
+## Typography
+
+Use a clear hierarchy:
+
+- Strong compact headings.
+- Readable body text.
+- Monospaced styling for measurements and coordinates.
+- Consistent spacing.
+- Clear labels.
+- Short descriptive text.
+
+Use available Earth Engine UI styling capabilities.
+
+Do not assume Earth Engine Apps supports unrestricted HTML, CSS, React components, or arbitrary external JavaScript.
+
+Achieve the closest possible professional layout using the native UI API.
+
+## Main application layout
+
+Design the application around a central interactive map.
+
+The proposed structure is:
+
+### Top header
+
+Include:
+
+- ORBITAL RESQ logo or text mark.
+- Tagline.
+- Current module name.
+- Historical Analysis status indicator.
+- Selected study region.
+- Data availability status.
+- A compact information/about control.
+
+### Left navigation panel
+
+Include navigation for:
+
+- Overview.
+- ORBITAL EYE.
+- Disaster Time Machine.
+- Satellite SOS.
+- Community Impact.
+- Rainfall Intelligence.
+- ORBITAL AI.
+- Intelligence Reports.
+
+Clearly indicate the active module.
+
+Do not create seven separate fake pages. The navigation must switch real content or genuinely supported interface panels.
+
+### Main map area
+
+The map should receive the greatest visual importance.
+
+Include:
+
+- Satellite imagery.
+- Analysis overlays.
+- Layer controls.
+- Legends.
+- Geographic context.
+- Map interaction.
+- Clear scale and region information where available.
+
+### Analysis panel
+
+Provide compact information cards for:
+
+- Selected event.
+- Date window.
+- Satellite scenes.
+- Candidate water-change area.
+- Rainfall measurements.
+- Data quality.
+
+Only display information that has actually been retrieved or calculated.
+
+### Bottom timeline or date controls
+
+Provide a clean date-selection experience.
+
+The user should understand which observations are being compared.
+
+Do not overwhelm the screen with too many controls.
+
+## Responsive behaviour
+
+Prioritize a beautiful desktop/tablet experience because our live hackathon presentation will likely use a laptop or projector.
+
+Also test whether the native UI can be comfortably used on smaller screens.
+
+If a layout cannot fit on mobile, reorganize the panels instead of simply shrinking all text.
+
+---
+
+# 9. ANALYTICAL ACCURACY AND SCIENTIFIC RESPONSIBILITY
+
+This requirement is non-negotiable.
+
+The application must never misrepresent exploratory analysis as validated scientific results.
+
+For the first flood demonstration:
+
+- Use actual Sentinel-1 observations.
+- Check image availability for both date windows.
+- Use compatible filtering.
+- Explain the radar backscatter threshold.
+- Consider permanent surface water.
+- Account for limitations associated with vegetation, wet soil, radar geometry, terrain, and noise.
+- Avoid treating every low-backscatter pixel as floodwater.
+- Validate candidate results using appropriate reference information wherever possible.
+
+Label the output:
+
+**CANDIDATE FLOOD-RELATED WATER CHANGE**
+
+Do not label it:
+
+**CONFIRMED FLOOD DAMAGE**
+
+Unless supported by authoritative evidence, do not claim to predict floods, identify destroyed buildings, or determine actual casualties.
+
+Show source names and date ranges throughout the analysis.
+
+Every graph, map layer, and measurement should have a clear explanation.
+
+---
+
+# 10. PERFORMANCE AND CODE QUALITY
+
+Write maintainable JavaScript specifically for Google Earth Engine.
+
+Follow these rules:
+
+1. Use clear variable names.
+2. Organize the code into logical sections.
+3. Add beginner-friendly comments.
+4. Separate UI construction from analysis functions where practical.
+5. Reuse functions instead of copying the same logic everywhere.
+6. Avoid repeated expensive calculations.
+7. Filter image collections by date and region before processing.
+8. Handle empty image collections.
+9. Handle missing data and failed calculations.
+10. Provide loading and error messages.
+11. Avoid unnecessary synchronous `getInfo()` calls.
+12. Understand the difference between Earth Engine server-side objects and client-side JavaScript values.
+13. Use asynchronous evaluation patterns where appropriate.
+14. Do not use fake data as a substitute for unavailable datasets.
+15. Do not introduce dependencies that Earth Engine Apps cannot support.
+
+The application should remain responsive while processing the selected region.
+
+Where appropriate, use cached or precomputed results rather than repeatedly calculating expensive statistics.
+
+---
+
+# 11. HOW I WANT YOU TO BUILD IT WITH ME
+
+I am a beginner.
+
+Do not assume that I understand advanced JavaScript, satellite data processing, geospatial terminology, or cloud configuration.
+
+Guide me step by step.
+
+First, explain the overall architecture in simple language.
+
+Then divide the work into milestones.
+
+For every milestone:
+
+1. Explain what we are building.
+2. Explain which Google tool we need.
+3. Tell me exactly where to open it.
+4. Tell me what to click.
+5. Tell me what code to paste.
+6. Give me the complete runnable code for that milestone.
+7. Explain the important parts of the code.
+8. Tell me what I should see after clicking Run.
+9. Give me a checklist to confirm success.
+10. Explain the likely errors and how to diagnose them.
+
+Do not give me ten different tasks at once.
+
+Do not silently skip setup steps.
+
+Do not assume the previous milestone worked.
+
+Where the application is too large for one code response, split it into clearly numbered sections and preserve the complete working state.
+
+When modifying code, show me exactly what to replace or where to insert the new section.
+
+Never make me guess which part of the script should be changed.
+
+Do not provide code that you know is incompatible with Earth Engine's JavaScript environment.
+
+If an Earth Engine capability is uncertain, check the official documentation before implementing it.
+
+---
+
+# 12. THREE-MEMBER TEAM ORGANIZATION
+
+Design the project so three beginner members can work efficiently.
+
+Suggested team roles:
+
+**Member 1 — Interface and Experience**
+
+Responsible for:
+
+- Visual design.
+- UI panels.
+- Navigation.
+- Map controls.
+- Legends.
+- Information cards.
+- User interaction.
+
+**Member 2 — Satellite and Geospatial Analysis**
+
+Responsible for:
+
+- Sentinel-1 imagery.
+- Image filtering.
+- Before-and-after analysis.
+- Water-change layer.
+- Area calculations.
+- Supporting datasets.
+- Testing analytical results.
+
+**Member 3 — Research, AI, and Presentation**
+
+Responsible for:
+
+- Researching the 2022 Pakistan flood case.
+- Verifying data sources.
+- Documenting event context.
+- Gemini integration research.
+- Report format.
+- Presentation slides.
+- Demo narration.
+
+One person should maintain the master Earth Engine script.
+
+Members should work on separate copies or clearly separated sections before merging changes.
+
+Provide a simple team workflow and version-naming system.
+
+---
+
+# 13. THE HACKATHON DEMONSTRATION
+
+The project should be designed around a powerful live demonstration.
+
+The demo should tell a story rather than simply show a collection of buttons.
+
+### Demonstration sequence
+
+**Scene 1 — Opening**
+
+Display the ORBITAL RESQ command centre.
+
+Introduce the problem of understanding environmental changes during major disasters.
+
+**Scene 2 — Select the event**
+
+Select the 2022 Pakistan floods.
+
+Show the Lower Indus / Sindh study region.
+
+**Scene 3 — Satellite observation**
+
+Display the baseline Sentinel-1 observation.
+
+Explain what the satellite data represents.
+
+**Scene 4 — Time Machine**
+
+Switch to the event-period observation.
+
+Visually compare the two periods.
+
+**Scene 5 — ORBITAL EYE**
+
+Reveal candidate water-change areas.
+
+Explain the method and its uncertainty.
+
+**Scene 6 — Community Impact**
+
+Add available population and infrastructure context.
+
+Explain the difference between geographic exposure and confirmed damage.
+
+**Scene 7 — Intelligence**
+
+Generate a historical situation brief based on the actual analysis results.
+
+**Scene 8 — Final impact**
+
+Explain how this research platform could be expanded to support additional environmental-monitoring use cases.
+
+The entire demonstration should be understandable to a judge who has never used Google Earth Engine.
+
+---
+
+# 14. WHAT WILL MAKE THIS PROJECT DIFFERENT?
+
+Do not try to impress judges with a long list of unconnected features.
+
+The project should stand out through these qualities:
+
+- Real satellite observations rather than decorative map images.
+- Interactive before-and-after comparison.
+- A clear historical disaster case study.
+- Meaningful environmental measurements.
+- Community and geographic context.
+- An explanation of uncertainty.
+- AI-generated reports grounded in real data.
+- A professional command-centre design.
+- Transparent data sources.
+- A compelling live demonstration.
+
+Add thoughtful details such as a dataset-provenance panel, analysis-method explanation, observation-count indicator, map legends, guided story mode, and report history if those details can be implemented reliably.
+
+Make the experience feel complete.
+
+---
+
+# 15. FINAL DELIVERABLES
+
+Help me produce all of the following:
+
+1. A functioning ORBITAL RESQ Earth Engine App.
+2. A well-organized master JavaScript script.
+3. A working historical flood-analysis demonstration.
+4. A polished command-centre user interface.
+5. Interactive map layers and comparison controls.
+6. A real analysis dashboard.
+7. A data-source and methodology panel.
+8. A working report-generation feature.
+9. Gemini integration if technically feasible and secure.
+10. A clear user guide.
+11. A technical explanation of the methodology.
+12. A test checklist.
+13. A hackathon demonstration script.
+14. A five-slide presentation outline.
+15. A list of future development opportunities.
+
+Also prepare a final technical explanation that allows our team to defend the project confidently in front of judges.
+
+We must be able to explain:
+
+- Why we selected Sentinel-1.
+- What radar backscatter means.
+- Why we compare different dates.
+- How candidate water-change pixels are identified.
+- How area calculations work.
+- Why the analysis has limitations.
+- What Google Earth Engine contributes.
+- What Gemini contributes.
+- What makes the platform different from an ordinary map.
+
+---
+
+# 16. YOUR FIRST RESPONSE
+
+Do not immediately generate a massive, untested application script.
+
+Start by giving me:
+
+**A. Product architecture:** Explain how all modules fit together.
+
+**B. Technical architecture:** Explain exactly how Google Earth Engine, JavaScript, Google Cloud, datasets, and optional Gemini integration connect.
+
+**C. Final interface blueprint:** Describe the actual layout, panels, map, controls, colour system, and user journey.
+
+**D. Feature priority:** Classify all features into:
+- Essential for the first working version.
+- High-value hackathon differentiators.
+- Advanced features if time permits.
+- Future development.
+
+**E. Development roadmap:** Divide the implementation into manageable milestones suitable for a beginner team.
+
+**F. First action:** Tell me exactly how to create and configure the Google Earth Engine project and start the first working version.
+
+After I complete the first milestone, continue to the next one.
+
+Remember: I am not looking for a generic student project.
+
+I want to build a credible, beautiful, technically impressive satellite disaster-intelligence application that demonstrates ambition, innovation, and real engineering.
+
+**The final standard should be: a judge should remember ORBITAL RESQ after leaving our presentation.**
+  

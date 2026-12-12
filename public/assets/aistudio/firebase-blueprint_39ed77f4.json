@@ -1,0 +1,187 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated operator profile storing display metadata and sync timestamps.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the signed-in operator."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Operator display name from Google Sign-In."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 180,
+          "description": "Verified operator email address (strictly owner-private)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of initial profile creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest profile sync."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "ObservationRecord": {
+      "title": "ObservationRecord",
+      "description": "Saved multi-hazard satellite, weather, seismic, volcanic, and AI analysis record.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "targetName": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Monitored city, province, or landmark name."
+        },
+        "regionLabel": {
+          "type": "string",
+          "maxLength": 180,
+          "description": "Province or geographic label."
+        },
+        "lat": {
+          "type": "number",
+          "description": "Target latitude."
+        },
+        "lng": {
+          "type": "number",
+          "description": "Target longitude."
+        },
+        "observedIso": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "ISO UTC timestamp of captured live telemetry."
+        },
+        "windSpeedKmh": {
+          "type": "number",
+          "description": "Surface wind speed in km/h."
+        },
+        "windGustsKmh": {
+          "type": "number",
+          "description": "Peak wind gusts in km/h."
+        },
+        "temperatureC": {
+          "type": "number",
+          "description": "Ambient surface temperature in Celsius."
+        },
+        "humidityPct": {
+          "type": "number",
+          "description": "Relative humidity percentage."
+        },
+        "fireRiskScore": {
+          "type": "number",
+          "description": "Computed Fire Weather Index (0-100)."
+        },
+        "fireRiskTier": {
+          "type": "string",
+          "enum": ["LOW", "MODERATE", "HIGH", "VERY HIGH", "EXTREME"],
+          "maxLength": 24,
+          "description": "Fire hazard classification tier."
+        },
+        "rainfallTotalMm": {
+          "type": "number",
+          "description": "14d observed + 3d forecast precipitation total in mm."
+        },
+        "floodPossibilityPct": {
+          "type": "number",
+          "description": "Computed flood possibility percentage (0-100)."
+        },
+        "disasterPossibilityPct": {
+          "type": "number",
+          "description": "Composite disaster possibility percentage (0-100)."
+        },
+        "nearestQuakeMag": {
+          "type": "number",
+          "description": "Nearest USGS earthquake magnitude (-1 if none tracked)."
+        },
+        "nearestQuakeKm": {
+          "type": "number",
+          "description": "Distance to nearest USGS earthquake in km (-1 if none)."
+        },
+        "nearestVolcanoKm": {
+          "type": "number",
+          "description": "Distance to nearest open NASA EONET volcano in km (-1 if none)."
+        },
+        "nearbyFireCount": {
+          "type": "number",
+          "description": "Count of active EONET fires within 250 km."
+        },
+        "operatorNote": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Optional operator field note or visual image summary."
+        },
+        "hasImageAnalysis": {
+          "type": "boolean",
+          "description": "Whether an uploaded image visual assessment was attached to this record."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest note update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "targetName",
+        "regionLabel",
+        "lat",
+        "lng",
+        "observedIso",
+        "windSpeedKmh",
+        "windGustsKmh",
+        "temperatureC",
+        "humidityPct",
+        "fireRiskScore",
+        "fireRiskTier",
+        "rainfallTotalMm",
+        "floodPossibilityPct",
+        "disasterPossibilityPct",
+        "nearestQuakeMag",
+        "nearestQuakeKm",
+        "nearestVolcanoKm",
+        "nearbyFireCount",
+        "operatorNote",
+        "hasImageAnalysis",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private operator profile isolated per Firebase Auth user."
+    },
+    "/users/{userId}/records/{recordId}": {
+      "schema": {
+        "$ref": "#/entities/ObservationRecord"
+      },
+      "description": "User-owned historical observation and disaster risk records."
+    }
+  }
+}
